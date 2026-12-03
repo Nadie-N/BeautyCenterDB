@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="ReporteBeautyCenter" language="java" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BeautyCenterDB"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<queryString language="sql"><![CDATA[SELECT
+    p.IdPago,
+    p.FechaPago,
+    c.Nombre + ' ' + c.Apellido AS Cliente,
+    e.Nombre + ' ' + e.Apellido AS Empleado,
+    ci.FechaCita,
+    p.MetodoPago,
+    p.Descuento,
+    p.Total,
+    p.Estado
+FROM dbo.Pagos p
+INNER JOIN dbo.Citas ci ON p.IdCita = ci.IdCita
+INNER JOIN dbo.Clientes c ON ci.IdCliente = c.IdClientes
+INNER JOIN dbo.Empleados e ON ci.IdEmpleado = e.IdEmpleado
+ORDER BY p.IdPago DESC;]]></queryString>
+	<field name="IdPago" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="IdPago"/>
+		<property name="com.jaspersoft.studio.field.label" value="IdPago"/>
+	</field>
+	<field name="FechaPago" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="FechaPago"/>
+		<property name="com.jaspersoft.studio.field.label" value="FechaPago"/>
+	</field>
+	<field name="Cliente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Cliente"/>
+		<property name="com.jaspersoft.studio.field.label" value="Cliente"/>
+	</field>
+	<field name="Empleado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Empleado"/>
+		<property name="com.jaspersoft.studio.field.label" value="Empleado"/>
+	</field>
+	<field name="FechaCita" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="FechaCita"/>
+		<property name="com.jaspersoft.studio.field.label" value="FechaCita"/>
+	</field>
+	<field name="MetodoPago" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="MetodoPago"/>
+		<property name="com.jaspersoft.studio.field.label" value="MetodoPago"/>
+	</field>
+	<field name="Descuento" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="Descuento"/>
+		<property name="com.jaspersoft.studio.field.label" value="Descuento"/>
+	</field>
+	<field name="Total" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="Total"/>
+		<property name="com.jaspersoft.studio.field.label" value="Total"/>
+	</field>
+	<field name="Estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="Estado"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="240" y="30" width="100" height="30"/>
+				<text><![CDATA[Reportes]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="71" splitType="Stretch">
+			<textField>
+				<reportElement x="460" y="41" width="100" height="30">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9c5b3d11-58a7-468f-a8ea-43fcca803c67"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Empleado}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="320" y="41" width="100" height="30"/>
+				<text><![CDATA[Empleado]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="140" y="40" width="100" height="30">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3c95b2dc-36dc-4105-815c-77eab2acb790"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{IdPago}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="41" width="100" height="30"/>
+				<text><![CDATA[IdPago]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="234" splitType="Stretch">
+			<textField>
+				<reportElement x="130" y="40" width="100" height="30">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="77c9060c-30e0-44cf-87a8-b427c10b2258"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{FechaPago}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="130" y="110" width="100" height="30">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="28f73e29-c76a-42f5-8811-22510ff40fe4"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Cliente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="460" y="40" width="100" height="30">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="74b0b8ec-bc2e-4fdf-85c8-7a8694f4eec8"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{FechaCita}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="460" y="102" width="100" height="30">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="671318e6-d635-4d7d-b13f-61a9bc5bcdac"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{MetodoPago}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="130" y="170" width="100" height="30">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4c2c01f6-4856-433f-81e6-874d78d6623a"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Descuento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="460" y="160" width="100" height="30">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ff254860-5c08-408e-adc3-26a1f3d9a77b"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Estado}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="40" width="100" height="30"/>
+				<text><![CDATA[Fecha de Pago]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="110" width="100" height="30"/>
+				<text><![CDATA[Cliente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="170" width="100" height="30"/>
+				<text><![CDATA[Descuento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="40" width="100" height="30"/>
+				<text><![CDATA[Fecha de Cita]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="100" width="100" height="30"/>
+				<text><![CDATA[Metodo de Pago]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="160" width="100" height="30"/>
+				<text><![CDATA[Estado]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="53" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="6" width="100" height="30"/>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="130" y="6" width="100" height="30">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c0fa6d71-c491-46a8-96d0-b797a4ea41cf"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Total}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
